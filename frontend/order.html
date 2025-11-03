@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order - Easy Bites</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Easy Bites</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html" class="active">Order</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="order-section">
+    <h2>Place Your Order</h2>
+
+    <div id="orderContainer">
+      <div class="order-item">
+        <select class="foodSelect"></select>
+        <input type="number" class="qtyInput" min="1" value="1">
+        <button class="removeBtn">❌</button>
+      </div>
+    </div>
+
+    <button id="addItemBtn">➕ Add Another Item</button>
+    <p id="totalPrice">Total: ₹0</p>
+    <button id="placeOrderBtn">Place Order</button>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    var foodsData = [];
+    var backendURL = "http://localhost:4000/api/foods";
+
+    // Load food list from backend
+    fetch(backendURL)
+      .then(res => res.json())
+      .then(data => {
+        foodsData = data;
+        fillDropdowns();
+      });
+
+    function fillDropdowns() {
+      document.querySelectorAll(".foodSelect").forEach(select => {
+        select.innerHTML = "";
+        foodsData.forEach(food => {
+          var option = document.createElement("option");
+          option.value = food.name;
+          option.textContent = food.name + " - ₹" + food.price;
+          select.appendChild(option);
+        });
+      });
+      updateTotal();
+    }
+
+    function updateTotal() {
+      var total = 0;
+      document.querySelectorAll(".order-item").forEach(item => {
+        var foodName = item.querySelector(".foodSelect").value;
+        var qty = parseInt(item.querySelector(".qtyInput").value);
+        var food = foodsData.find(f => f.name === foodName);
+        if (food) total += food.price * qty;
+      });
+      document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+    }
+
+    document.getElementById("orderContainer").addEventListener("input", updateTotal);
+
+    document.getElementById("addItemBtn").onclick = function () {
+      var container = document.getElementById("orderContainer");
+      var newItem = document.createElement("div");
+      newItem.className = "order-item";
+      newItem.innerHTML = `
+        <select class="foodSelect"></select>
+        <input type="number" class="qtyInput" min="1" value="1">
+        <button class="removeBtn">❌</button>
+      `;
+      container.appendChild(newItem);
+      fillDropdowns();
+    };
+
+    document.getElementById("orderContainer").addEventListener("click", function (e) {
+      if (e.target.classList.contains("removeBtn")) {
+        e.target.parentElement.remove();
+        updateTotal();
+      }
+    });
+
+    document.getElementById("placeOrderBtn").onclick = function () {
+      alert("Order placed successfully! Thank you for ordering with Easy Bites 🍕");
+      location.reload();
+    };
+  </script>
+</body>
+</html>

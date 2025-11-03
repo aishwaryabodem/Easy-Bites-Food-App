@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+
+header {
+  background: #ff6347;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+}
+
+.btn {
+  display: inline-block;
+  background: #ff6347;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+.menu-item {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  width: 200px;
+  background: #fff8f5;
+}
+
+.menu-item img {
+  width: 180px;
+  height: 120px;
+  border-radius: 8px;
+}
+
+.order-section, .contact-section {
+  text-align: center;
+  padding: 40px;
+  background: #fff7f0;
+}
+
+.order-section {
+  text-align: center;
+  padding: 40px;
+  background: #fff5ec;
+  border-radius: 15px;
+  width: 60%;
+  margin: 50px auto;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.order-item {
+  margin: 10px;
+}
+
+select, input[type=number] {
+  padding: 6px;
+  margin: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background-color: #ff7b00;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ff5500;
+}
+
+#totalPrice {
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 1.2em;
+}
+
+
+footer {
+  background: #ff6347;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
